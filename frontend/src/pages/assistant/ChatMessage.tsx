@@ -93,6 +93,7 @@ function AnswerBody({ entry, onEscalate, onRetry }: Props) {
 	const escalation = <Escalation entry={entry} onEscalate={onEscalate} />;
 	if (answer.result !== 'answered') {
 		return (
+<<<<<<< HEAD
 			<Stack gap='sm' align='flex-start'>
 				{/* Одно предложение от модели про тему вопроса; React выводит его как текст, не HTML */}
 				{answer.note && (
@@ -103,6 +104,14 @@ function AnswerBody({ entry, onEscalate, onRetry }: Props) {
 				<Text size='sm'>{t(`assistant.result.${answer.result}`)}</Text>
 				{escalation}
 			</Stack>
+=======
+		<Stack gap='sm' align='flex-start'>
+			{/* Одно предложение от модели про тему вопроса; React выводит его как текст, не HTML */}
+			{answer.note && <Text size='sm' fw={500}>{answer.note}</Text>}
+			<Text size='sm'>{t(`assistant.result.${answer.result}`)}</Text>
+			{escalation}
+		</Stack>
+>>>>>>> 7465b9fa69ba0cf1676b9af79980f4ab0271ff5d
 		);
 	}
 
